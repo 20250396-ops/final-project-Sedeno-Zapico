@@ -8,10 +8,22 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header>
-      <h1>ALIJOB</h1>
+   <header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1><a href="index.html">ALIJOB</a></h1>
       <p>A local inclusive job board</p>
-    </header>
+    </div>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="app.html#jobs">Jobs</a></li>
+        <li><a href="app.html#post-job">Post a Job</a></li>
+        <li><a class="nav-cta" href="app.html#signup">Sign Up</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
     <main id="main-content">
       <h2>Available Jobs</h2>
@@ -94,7 +106,26 @@
 </section>
 <section class="seekers" aria-labelledby="seekers-heading">
   <h2 id="seekers-heading">Job Seekers</h2>
+
+  <div class="controls">
+    <label for="seeker-search">Search name</label>
+    <input type="text" id="seeker-search" placeholder="Type a name" />
+
+    <label for="seeker-skill-filter">Skill</label>
+    <select id="seeker-skill-filter">
+      <option value="all">All</option>
+      <option value="Cleaning">Cleaning</option>
+      <option value="Babysitting">Babysitting</option>
+      <option value="Gardening">Gardening</option>
+      <option value="Dry Cleaning">Dry Cleaning</option>
+      <option value="Handy Man">Handy Man</option>
+    </select>
+  </div>
+
   <div class="seeker-list"></div>
+  <p id="seeker-count" aria-live="polite"></p>
+  <button type="button" id="seeker-more" hidden>Show more</button>
+  <p id="rating-message" aria-live="polite"></p>
 </section>
 <p id="rating-message" aria-live="polite"></p>
     </main>

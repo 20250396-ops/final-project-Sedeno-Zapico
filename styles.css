@@ -447,3 +447,23 @@ svg {
   min-height: 1.5rem;
   font-weight: 600;
 }
+
+#seeker-count {
+  margin: 0.5rem 0;
+}
+
+#seeker-more {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.seeker-card:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
