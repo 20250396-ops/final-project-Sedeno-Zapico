@@ -467,3 +467,114 @@ svg {
   outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
+
+.site-header {
+  text-align: left;
+  padding: 0.75rem 1rem;
+}
+
+.header-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+}
+
+.brand h1 a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand p {
+  font-size: 0.875rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+.nav-list a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-list .nav-cta {
+  background: #ffffff;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.site-header a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 2rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.hero h2 {
+  margin-top: 0;
+}
+
+.hero p {
+  max-width: 36rem;
+  margin: 0.5rem auto;
+}
+
+.cta-button {
+  margin: 1rem 0.25rem 0;
+}
+
+.cta-secondary {
+  color: var(--brand);
+  background: var(--surface);
+  border: 2px solid var(--brand);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.steps li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.steps h3,
+.steps p {
+  margin: 0 0 0.5rem;
+}
