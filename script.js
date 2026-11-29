@@ -521,23 +521,3 @@ signupForm.addEventListener("submit", function (event) {
   signupMessage.textContent =
     "Profile created! You are now the first job seeker in the list.";
 });
-
-const shortcutButtons = document.querySelectorAll(".shortcut");
-
-function syncShortcuts() {
-  shortcutButtons.forEach(function (button) {
-    const active = button.dataset.category === categoryFilter.value;
-    button.setAttribute("aria-pressed", String(active));
-  });
-}
-
-shortcutButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    categoryFilter.value = button.dataset.category;
-    applyFilters();
-    syncShortcuts();
-  });
-});
-
-categoryFilter.addEventListener("change", syncShortcuts);
-postForm.addEventListener("submit", syncShortcuts);
