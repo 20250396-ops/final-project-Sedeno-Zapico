@@ -14,6 +14,7 @@ Example: Carinderia owners in Manolo Fortich write orders on paper and lose trac
 Example: Carinderia owners; customers ordering for pickup -->
 
 ## Solution
+
 <!-- Add your solution -->
 AliJob is a simple web app that puts local jobs and job seekers in one place. Homeowners post a job in a short form. Job seekers browse the jobs as cards, filter them by category, and search by keyword. Job seekers can also create a profile, and homeowners can rate them from 1 to 5 stars,
 
