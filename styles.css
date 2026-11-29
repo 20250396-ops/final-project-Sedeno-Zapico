@@ -1,401 +1,98 @@
-* {
-  box-sizing: border-box;
-}
+/* ============================================================
+   ALIJOB - styles.css
+   A local inclusive job board (final project)
 
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 1rem;
-}
+   HOW TO NAVIGATE THIS FILE
+   - Press Ctrl+F and search "SECTION 6" (or any number) to jump.
+   - Click the little arrows beside a line number to fold a block.
 
-.job-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
+   TABLE OF CONTENTS
+   SECTION 1   Colors and basics (variables, reset, body)
+   SECTION 2   Accessibility helpers (skip link, focus outlines)
+   SECTION 3   Page layout (main area, headings, filter row)
+   SECTION 4   Header and navigation
+   SECTION 5   Landing page (index.html)
+   SECTION 6   Job cards (grid, card, "No jobs found")
+   SECTION 7   Job popup (the dialog)
+   SECTION 8   Forms (Post a Job, Create a Job Seeker Profile)
+   SECTION 9   Job seekers (cards, stars, Show more)
+   SECTION 10  Footer
+   SECTION 11  Motion settings (for people who want less movement)
 
-.job-card {
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  padding: 1rem;
-}
+   TWO CSS RULES THAT EXPLAIN MOST SURPRISES
+   1. When two rules set the same property, the MORE SPECIFIC
+      selector wins (#id beats .class, .class beats element).
+   2. If they are equally specific, the rule that comes LATER wins.
+   So the order inside this file matters. Keep a rule below the
+   rule it is meant to override.
+   ============================================================ */
 
-@media (min-width: 600px) {
-  .job-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 
-@media (min-width: 900px) {
-  .job-grid {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-}
+/* ============================================================
+   SECTION 1: COLORS AND BASICS
+   ============================================================ */
 
-.job-card {
-  cursor: pointer;
-}
-
-.job-card:focus-visible {
-  outline: 3px solid #1a56db;
-  outline-offset: 2px;
-}
-
-.landing {
-  text-align: center;
-  padding: 2rem 1rem;
-}
-
-.cta-button {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.75rem 1.5rem;
-  background: #1a56db;
-  color: #ffffff;
-  text-decoration: none;
-  border-radius: 0.5rem;
-}
-
-.cta-button:focus-visible {
-  outline: 3px solid #1a56db;
-  outline-offset: 2px;
-}
-.seeker-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  border: 1px solid #cccccc;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  margin-bottom: 1rem;
-}
-
-.seeker-icon {
-  font-size: 2.5rem;
-}
-
-.seeker-name {
-  margin: 0;
-}
-
-.seeker-skill,
-.seeker-rating {
-  margin: 0.25rem 0 0;
-}
-
-.stars {
-  color: #b45309;
-}
-
-.rate-row {
-  margin: 0.5rem 0 0;
-}
-
-.rate-star {
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  font-size: 1.5rem;
-  background: none;
-  border: none;
-  color: #6b7280;
-  cursor: pointer;
-}
-
-.rate-star:hover {
-  color: #b45309;
-}
-
-.rate-star:focus-visible {
-  outline: 3px solid #1a56db;
-  outline-offset: 2px;
-}
-
+/* Colors live here, once. Change a color here and it changes
+   everywhere that uses var(--name). */
 :root {
-  --text: #1f2937;
-  --brand: #1a56db;
-  --border: #d1d5db;
-  --surface: #ffffff;
-  --page: #f3f4f6;
+  --text: #1f2937;        /* main text: dark gray */
+  --brand: #1a56db;       /* ALIJOB blue: header, buttons, accents */
+  --brand-dark: #1e40af;  /* darker blue, used when hovering a button */
+  --brand-light: #e0e7ff; /* soft blue: badges, highlights */
+  --border: #d1d5db;      /* light gray lines */
+  --surface: #ffffff;     /* white boxes (cards, forms) */
+  --page: #f3f4f6;        /* light gray page background */
+  --danger: #b91c1c;      /* red, used for Take down */
+  --star: #b45309;        /* dark amber for the rating stars */
 }
 
+/* Padding and border count INSIDE an element's width, which makes
+   sizes easier to predict. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Elements with the "hidden" attribute stay hidden, even if another
+   rule below tries to show them (like the Take down button). */
 [hidden] {
   display: none !important;
 }
 
+/* Smooth scrolling when a nav link jumps to a section.
+   (Turned off in SECTION 11 for people who ask for less motion.) */
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+}
+
+/* The 1rem of padding on body is why the blue header and the dark
+   footer float with a small gap around them. It is a design choice. */
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  padding: 1rem;
+  max-width: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   color: var(--text);
   background: var(--page);
 }
 
-header {
-  background: var(--brand);
-  color: #ffffff;
-  padding: 1.5rem 1rem;
-  text-align: center;
-}
-
-header h1,
-header p {
-  margin: 0;
-}
-
-main {
-  max-width: 60rem;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-main h2 {
-  margin-top: 2rem;
-}
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  margin-bottom: 1rem;
-}
-
-.controls select,
-.controls input {
-  min-height: 2.75rem;
-  padding: 0.5rem;
-  font-size: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-}
-
-.job-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 1rem;
-}
-
-.job-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 1rem;
-}
-
-.job-card:hover {
-  border-color: var(--brand);
-}
-
-.job-card p {
-  margin: 0.25rem 0;
-}
-
-.job-title {
-  margin: 0 0 0.5rem;
-}
-
-.job-pay {
-  font-weight: 700;
-}
-
-.no-results {
-  grid-column: 1 / -1;
-}
-
-#post-form {
-  max-width: 32rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 1rem;
-}
-
-#post-form label {
-  display: block;
-  margin-top: 0.75rem;
-  font-weight: 600;
-}
-
-#post-form input,
-#post-form select,
-#post-form textarea {
-  display: block;
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem;
-  font-size: 1rem;
-  font-family: inherit;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-}
-
-#post-form textarea {
-  resize: vertical;
-}
-
-#post-form button {
-  margin-top: 1rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.5rem;
-  font-size: 1rem;
-  color: #ffffff;
-  background: var(--brand);
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-#post-message {
-  min-height: 1.5rem;
-  font-weight: 600;
-}
-
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
-}
-
-:root {
-  --danger: #b91c1c;
-}
-
-dialog {
-  width: min(32rem, 92vw);
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 1.5rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-}
-
-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
-}
-
-dialog h2 {
-  margin: 0 0 0.5rem;
-}
-
-dialog p {
-  margin: 0.5rem 0;
-}
-
-#popup-pay {
-  font-weight: 700;
-}
-
-#popup-close,
-#popup-takedown {
-  min-height: 2.75rem;
-  margin-top: 1rem;
-  margin-right: 0.5rem;
-  padding: 0.5rem 1.25rem;
-  font-size: 1rem;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-#popup-close {
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
-#popup-takedown {
-  color: #ffffff;
-  background: var(--danger);
-  border: 1px solid var(--danger);
-}
-
-.seeker-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-  gap: 1rem;
-}
-
-.seeker-card {
-  margin-bottom: 0;
-  background: var(--surface);
-}
-
-.seeker-info {
-  min-width: 0;
-}
-
-.rate-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-#rating-message {
-  min-height: 1.5rem;
-  font-weight: 600;
-}
-
-.job-card,
-.seeker-card {
-  transition: border-color 0.2s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .job-card,
-  .seeker-card {
-    transition: none;
-  }
-}
-
-html,
-body {
-  max-width: 100%;
-}
-
-.job-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
-}
-
-.seeker-list {
-  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
-}
-
-.job-card,
-.seeker-card,
-dialog {
-  overflow-wrap: anywhere;
-}
-
-.controls select,
-.controls input {
-  max-width: 100%;
-}
-
+/* Pictures can never be wider than their box. */
 img,
 svg {
   max-width: 100%;
   height: auto;
 }
 
-::placeholder {
-  color: #4b5563;
-  opacity: 1;
-}
 
+/* ============================================================
+   SECTION 2: ACCESSIBILITY HELPERS
+   ============================================================ */
+
+/* "Skip to main content" link: hidden above the screen until
+   someone presses Tab, then it slides into view. */
 .skip-link {
   position: absolute;
   left: 0.5rem;
@@ -410,82 +107,111 @@ svg {
   top: 0.5rem;
 }
 
-#signup-form {
-  max-width: 32rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 1rem;
-}
-
-#signup-form label {
-  display: block;
-  margin-top: 0.75rem;
-  font-weight: 600;
-}
-
-#signup-form input,
-#signup-form select {
-  display: block;
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.5rem;
-  font-size: 1rem;
-  font-family: inherit;
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-}
-
-#signup-form button {
-  margin-top: 1rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.5rem;
-  font-size: 1rem;
-  color: #ffffff;
-  background: var(--brand);
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-#signup-message {
-  min-height: 1.5rem;
-  font-weight: 600;
-}
-
-#seeker-count {
-  margin: 0.5rem 0;
-}
-
-#seeker-more {
-  min-height: 2.75rem;
-  padding: 0.5rem 1.5rem;
-  font-size: 1rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-.seeker-card:focus-visible {
+/* The blue ring that shows where the keyboard focus is. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+.job-card:focus-visible,
+.seeker-card:focus-visible,
+.cta-button:focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
 
-.site-header {
-  text-align: left;
-  padding: 0.75rem 1rem;
+/* Placeholder text (like "Type a keyword") dark enough to read. */
+::placeholder {
+  color: #4b5563;
+  opacity: 1;
 }
 
-.header-inner {
+
+/* ============================================================
+   SECTION 3: PAGE LAYOUT
+   ============================================================ */
+
+/* The centered content area. */
+main {
   max-width: 60rem;
   margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Section headings get a blue underline. */
+main h2 {
+  display: inline-block;
+  margin-top: 2rem;
+  padding-bottom: 0.25rem;
+  font-size: 1.5rem;
+  border-bottom: 3px solid var(--brand);
+}
+
+/* The filter row: the Category dropdown and the Search box. */
+.controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.controls select,
+.controls input {
+  min-height: 2.75rem; /* big enough to tap on a phone */
+  max-width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+/* On very small screens, stack each label above its field.
+   This comes AFTER .controls on purpose, so it can override it. */
+@media (max-width: 30rem) {
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .controls label:not(:first-child) {
+    margin-top: 0.5rem;
+  }
+
+  .controls select,
+  .controls input {
+    width: 100%;
+  }
+}
+
+
+/* ============================================================
+   SECTION 4: HEADER AND NAVIGATION
+   ============================================================ */
+
+/* The blue bar at the top of both pages. */
+.site-header {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  color: #ffffff;
+  background: var(--brand);
+  border-radius: 0.75rem;
+}
+
+.site-header h1,
+.site-header p {
+  margin: 0;
+}
+
+/* Brand name and tagline on the left, links on the right. */
+.header-inner {
+  display: flex;
+  flex-wrap: wrap; /* the nav drops under the brand on a phone */
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
+  max-width: 60rem;
+  margin: 0 auto;
 }
 
 .brand h1 {
@@ -501,13 +227,14 @@ svg {
   font-size: 0.875rem;
 }
 
+/* The row of links on the right. */
 .nav-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .nav-list a {
@@ -524,27 +251,55 @@ svg {
   background: rgba(255, 255, 255, 0.2);
 }
 
+/* The white "Sign Up" button. */
 .nav-list .nav-cta {
-  background: #ffffff;
   color: var(--brand);
   font-weight: 700;
+  background: #ffffff;
 }
 
+.nav-list .nav-cta:hover {
+  background: var(--brand-light);
+}
+
+/* The link for the page you are on: bold and underlined,
+   so it does not rely on color alone. */
+.nav-list a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* A white ring, because a blue ring would not show on blue. */
 .site-header a:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 2px;
 }
 
+
+/* ============================================================
+   SECTION 5: LANDING PAGE (index.html)
+   ============================================================ */
+
+.landing {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+/* The big welcome box. */
 .hero {
-  background: var(--surface);
+  margin-bottom: 2rem;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, var(--brand-light), #ffffff);
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  padding: 2rem 1rem;
-  margin-bottom: 2rem;
 }
 
 .hero h2 {
+  display: block;
   margin-top: 0;
+  font-size: clamp(1.5rem, 5vw, 2.25rem); /* grows with the screen */
+  border-bottom: none; /* no underline in the hero */
 }
 
 .hero p {
@@ -552,31 +307,54 @@ svg {
   margin: 0.5rem auto;
 }
 
+/* Blue button-style links: "Browse Jobs" and "Post a Job". */
 .cta-button {
+  display: inline-block;
   margin: 1rem 0.25rem 0;
+  padding: 0.75rem 1.5rem;
+  color: #ffffff;
+  text-decoration: none;
+  background: var(--brand);
+  border-radius: 0.5rem;
 }
 
+/* The white version with a blue outline. Keep it BELOW .cta-button
+   so its colors win. */
 .cta-secondary {
   color: var(--brand);
   background: var(--surface);
   border: 2px solid var(--brand);
 }
 
+/* Darker blue on hover. :not(...) leaves out the white button. */
+.cta-button:not(.cta-secondary):hover {
+  background: var(--brand-dark);
+}
+
+.cta-secondary:hover {
+  background: var(--brand-light);
+}
+
+.cta-button:active {
+  transform: translateY(1px); /* tiny "press" movement */
+}
+
+/* "How It Works": three step cards in a flexible grid. */
 .steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
   gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   text-align: left;
 }
 
 .steps li {
+  padding: 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0.5rem;
-  padding: 1rem;
 }
 
 .steps h3,
@@ -584,28 +362,408 @@ svg {
   margin: 0 0 0.5rem;
 }
 
-.nav-list a[aria-current="page"] {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+/* "Types of work": a row of pill-shaped links. */
+.categories {
+  margin-top: 2rem;
 }
 
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px; /* fully rounded ends */
+}
+
+.category-list a:hover {
+  border-color: var(--brand);
+}
+
+
+/* ============================================================
+   SECTION 6: JOB CARDS
+   ============================================================ */
+
+/* As many columns as fit. min(16rem, 100%) stops a column from being
+   wider than a small phone screen. */
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+.job-card {
+  padding: 1rem;
+  overflow-wrap: anywhere; /* long words wrap instead of stretching the page */
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand); /* the blue edge on top */
+  border-radius: 0.5rem;
+  transition: border-color 0.2s;
+}
+
+.job-card:hover {
+  border-color: var(--brand);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.job-card p {
+  margin: 0.25rem 0;
+}
+
+.job-title {
+  margin: 0 0 0.5rem;
+}
+
+.job-pay {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* The small rounded label, like "Category: Cleaning". */
 .job-category {
   display: inline-block;
   padding: 0.125rem 0.75rem;
   font-size: 0.875rem;
   color: #1e3a8a;
-  background: #e0e7ff;
+  background: var(--brand-light);
   border-radius: 999px;
 }
 
-.job-pay {
-  color: var(--brand);
+/* "No jobs found." and "No job seekers found." (used in both lists). */
+.no-results {
+  grid-column: 1 / -1; /* spans the full width of the grid */
+  padding: 1.5rem;
+  text-align: center;
+  color: #4b5563;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: 0.5rem;
 }
 
-.job-card:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+/* ============================================================
+   SECTION 7: JOB POPUP (the dialog)
+   ============================================================ */
+
+dialog {
+  width: min(32rem, 92vw); /* never wider than the screen */
+  max-height: 90vh;
+  padding: 1.5rem;
+  overflow-y: auto; /* a long description scrolls inside the popup */
+  overflow-wrap: anywhere;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--brand);
+  border-radius: 0.75rem;
 }
+
+/* The dark layer behind the popup. */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+dialog h2 {
+  margin: 0 0 0.5rem;
+}
+
+dialog p {
+  margin: 0.5rem 0;
+}
+
+#popup-pay {
+  font-weight: 700;
+}
+
+/* Both popup buttons share this size and shape... */
+#popup-close,
+#popup-takedown {
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  margin-right: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+/* ...but Close is plain... */
+#popup-close {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* ...and Take down is red, so it looks different from the safe button. */
+#popup-takedown {
+  color: #ffffff;
+  background: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+
+/* ============================================================
+   SECTION 8: FORMS
+   Post a Job (#post-form) and Create a Job Seeker Profile
+   (#signup-form) share the same look, so their rules are shared.
+   ============================================================ */
+
+/* The form box is a grid: two columns on a laptop, one on a phone.
+   Each label and field sits inside a .field box (see app.html). */
+#post-form,
+#signup-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.75rem 1rem;
+  max-width: 44rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+/* One label plus its field, stacked. */
+#post-form .field,
+#signup-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#post-form label,
+#signup-form label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* Inside a .field box the gap already spaces things, so no extra margin. */
+#post-form .field label,
+#signup-form .field label {
+  margin: 0;
+}
+
+/* Text boxes and dropdowns: full width, easy to tap. */
+#post-form input,
+#post-form select,
+#post-form textarea,
+#signup-form input,
+#signup-form select {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+#post-form .field input,
+#post-form .field select,
+#signup-form .field input,
+#signup-form .field select {
+  min-height: 2.5rem; /* slightly shorter, so the forms stay compact */
+}
+
+/* The Description box is short and can only be resized up and down.
+   Keep it BELOW the shared rule above, so min-height: 0 wins. */
+#post-form textarea {
+  height: 4.5rem;
+  min-height: 0;
+  resize: vertical;
+}
+
+/* These parts take the full width of the form. */
+#post-form .field-wide,
+#post-form .form-actions {
+  grid-column: 1 / -1;
+}
+
+#signup-form .form-actions {
+  align-self: end;
+}
+
+/* The blue submit buttons. */
+#post-form button,
+#signup-form button {
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  color: #ffffff;
+  background: var(--brand);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+#post-form button:hover,
+#signup-form button:hover {
+  background: var(--brand-dark);
+}
+
+#post-form button:active,
+#signup-form button:active {
+  transform: translateY(1px);
+}
+
+/* The blue border while you are typing in a field. */
+#post-form input:focus,
+#post-form select:focus,
+#post-form textarea:focus,
+#signup-form input:focus,
+#signup-form select:focus {
+  border-color: var(--brand);
+}
+
+/* The error or success message under each form. */
+#post-message,
+#signup-message {
+  grid-column: 1 / -1;
+  min-height: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   SECTION 9: JOB SEEKERS
+   ============================================================ */
+
+.seeker-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem;
+}
+
+/* One profile card: icon on the left, details on the right. */
+.seeker-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border: 1px solid #cccccc; /* a slightly different gray than the job cards */
+  border-radius: 0.5rem;
+  transition: border-color 0.2s;
+}
+
+.seeker-card:hover {
+  border-color: var(--brand);
+}
+
+/* The round badge behind the emoji. */
+.seeker-icon {
+  display: flex;
+  flex-shrink: 0; /* the badge never gets squeezed */
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 2rem;
+  background: var(--brand-light);
+  border-radius: 50%;
+}
+
+.seeker-info {
+  min-width: 0; /* lets a long name wrap instead of pushing the card wider */
+}
+
+.seeker-name {
+  margin: 0;
+}
+
+.seeker-skill,
+.seeker-rating {
+  margin: 0.25rem 0 0;
+}
+
+.stars {
+  color: var(--star);
+}
+
+/* The "Rate:" row: the label on its own line, then five stars. */
+.rate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.5rem 0 0;
+}
+
+.rate-row > span {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+}
+
+/* Each star is a real button, so it works with the keyboard. */
+.rate-star {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  font-size: 1.4rem;
+  color: #6b7280;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.rate-star:hover {
+  color: var(--star);
+}
+
+/* Pulls the first star left so it lines up with the "Rate:" label. */
+.rate-star:first-of-type {
+  margin-left: -0.5rem;
+}
+
+/* "Showing 6 of 9 job seekers", the Show more button, and the
+   message that announces a new rating. */
+#seeker-count {
+  margin: 0.5rem 0;
+}
+
+#seeker-more {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  color: var(--text);
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+#seeker-more:hover {
+  border-color: var(--brand);
+}
+
+#rating-message {
+  min-height: 1.5rem;
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   SECTION 10: FOOTER
+   ============================================================ */
 
 .site-footer {
   margin-top: 2rem;
@@ -613,6 +771,7 @@ svg {
   text-align: center;
   color: #ffffff;
   background: #1f2937;
+  border-radius: 0.75rem;
 }
 
 .site-footer p {
@@ -634,6 +793,10 @@ svg {
   color: #ffffff;
 }
 
+.site-footer a:hover {
+  text-decoration: none;
+}
+
 .site-footer a:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 2px;
@@ -643,222 +806,21 @@ svg {
   font-size: 0.875rem;
 }
 
-.categories {
-  margin-top: 2rem;
-}
 
-.category-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.category-list a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  text-decoration: none;
-}
-
-.category-list a:hover {
-  border-color: var(--brand);
-}
-
-html {
-  scroll-behavior: smooth;
-}
+/* ============================================================
+   SECTION 11: MOTION SETTINGS
+   People can ask their device for less movement. This is at the
+   END on purpose, so it overrides the smooth scroll (SECTION 1)
+   and the card transitions (SECTIONS 6 and 9).
+   ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
-.hero {
-  background: linear-gradient(135deg, #e0e7ff, #ffffff);
-}
-
-.hero h2 {
-  font-size: clamp(1.5rem, 5vw, 2.25rem);
-  border-bottom: none;
-  display: block;
-}
-
-main h2 {
-  display: inline-block;
-  font-size: 1.5rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 3px solid var(--brand);
-}
-
-.job-card {
-  border-top: 4px solid var(--brand);
-}
-
-.seeker-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 3.5rem;
-  height: 3.5rem;
-  font-size: 2rem;
-  background: #e0e7ff;
-  border-radius: 50%;
-}
-
-#post-form input:focus,
-#post-form select:focus,
-#post-form textarea:focus,
-#signup-form input:focus,
-#signup-form select:focus {
-  border-color: var(--brand);
-}
-
-.site-header,
-.site-footer {
-  border-radius: 0.75rem;
-}
-
-.cta-button:not(.cta-secondary):hover,
-#post-form button:hover,
-#signup-form button:hover {
-  background: #1e40af;
-}
-
-.cta-secondary:hover {
-  background: #e0e7ff;
-}
-
-.nav-list .nav-cta:hover {
-  background: #e0e7ff;
-}
-
-#seeker-more:hover,
-.seeker-card:hover {
-  border-color: var(--brand);
-}
-
-.cta-button:active,
-#post-form button:active,
-#signup-form button:active {
-  transform: translateY(1px);
-}
-
-.no-results {
-  padding: 1.5rem;
-  text-align: center;
-  color: #4b5563;
-  background: var(--surface);
-  border: 2px dashed var(--border);
-  border-radius: 0.5rem;
-}
-
-dialog {
-  border-top: 6px solid var(--brand);
-}
-
-.site-footer a:hover {
-  text-decoration: none;
-}
-
-.seeker-card {
-  align-items: flex-start;
-}
-
-.rate-row > span {
-  flex-basis: 100%;
-  font-size: 0.875rem;
-}
-
-.rate-star {
-  min-width: 2.25rem;
-  min-height: 2.25rem;
-  padding: 0;
-  font-size: 1.4rem;
-}
-
-#post-form,
-#signup-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
-  gap: 0.75rem 1rem;
-  max-width: 44rem;
-  padding: 1rem 1.25rem;
-}
-
-#post-form .field,
-#signup-form .field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-#post-form .field label,
-#signup-form .field label {
-  margin: 0;
-}
-
-#post-form .field input,
-#post-form .field select,
-#signup-form .field input,
-#signup-form .field select {
-  min-height: 2.5rem;
-}
-
-#post-form .field-wide,
-#post-form .form-actions,
-#post-message,
-#signup-message {
-  grid-column: 1 / -1;
-}
-
-#post-form textarea {
-  height: 4.5rem;
-  min-height: 0;
-}
-
-#signup-form .form-actions {
-  align-self: end;
-}
-
-#post-form button,
-#signup-form button {
-  margin: 0;
-}
-
-#post-message,
-#signup-message {
-  margin: 0;
-  min-height: 0;
-}
-
-@media (max-width: 30rem) {
-  .controls {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
+  .job-card,
+  .seeker-card {
+    transition: none;
   }
-
-  .controls label:not(:first-child) {
-    margin-top: 0.5rem;
-  }
-
-  .controls select,
-  .controls input {
-    width: 100%;
-  }
-}
-
-.rate-star:first-of-type {
-  margin-left: -0.5rem;
 }
