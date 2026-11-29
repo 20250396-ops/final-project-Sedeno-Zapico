@@ -1,4 +1,5 @@
 # User Stories
+
 <!--
 A user story describes ONE thing a user wants to do, from their point of view.
 Write 3–5 stories using this format:
@@ -16,16 +17,16 @@ US1: As a customer, I want to see today's menu with prices so that I can decide 
 
 US - User Story
 -->
+
 ### Job listing
 
-US1: As a job seeker, I want to browse available local jobs in a card grid showing the title, location, pay amount, and category, so that I can easily see job listings. 
+US1: As a job seeker, I want to browse available local jobs in a card grid showing the title, location, pay amount, and category, so that I can easily see job listings.
 
 ### Job posting
 
-US2: As a homeowner, I want to fill out a form to post a new job with a title, category, description, location, and pay amount, so that local workers can find and apply for my listing. 
+US2: As a homeowner, I want to fill out a form to post a new job with a title, category, description, location, and pay amount, so that local workers can find and apply for my listing.
 
-
-### Five star rating 
+### Five star rating
 
 US3: As a homeowner, I want to view 1–5 star ratings and comments for job workers, to evaluate them.
 

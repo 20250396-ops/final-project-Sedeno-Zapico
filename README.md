@@ -8,6 +8,7 @@
 Example: Carinderia owners in Manolo Fortich write orders on paper and lose track during lunch rush. -->
 
 ## Target Users
+
 - *Homeowners* who require services, such as cleaning, babysitting, gardening, dry cleaning, or repairs, and want to post a job and choose a reliable worker.
 - *Job seekers* (Cagayan de Oro and Manolo Fortich) who want to browse nearby jobs, find the kind of work they are looking for, and be found by homeowners.
 <!-- List 1–2 types of people who will use your app. Be specific.

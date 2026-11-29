@@ -4,28 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ALIJOB - Local Inclusive Job Board</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,
+      <svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
+        <text y=%22.9em%22 font-size=%2290%22>💼</text></svg>"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-   <header class="site-header">
-  <div class="header-inner">
-    <div class="brand">
-      <h1><a href="index.html">ALIJOB</a></h1>
-      <p>A local inclusive job board</p>
-    </div>
-    <nav aria-label="Main">
-     <ul class="nav-list">
-  <li><a href="index.html">Home</a></li>
-  <li><a href="index.html#how-it-works">How It Works</a></li>
-  <li><a href="app.html#jobs" aria-current="page">Jobs</a></li>
-  <li><a href="app.html#post-job">Post a Job</a></li>
-  <li><a class="nav-cta" href="app.html#signup">Sign Up</a></li>
-</ul>
-    </nav>
-  </div>
-</header>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <h1><a href="index.html">ALIJOB</a></h1>
+          <p>A local inclusive job board</p>
+        </div>
+        <nav aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+            <li><a href="app.html#jobs" aria-current="page">Jobs</a></li>
+            <li><a href="app.html#post-job">Post a Job</a></li>
+            <li><a class="nav-cta" href="app.html#signup">Sign Up</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
     <main id="main-content">
       <h2>Available Jobs</h2>
@@ -45,110 +50,110 @@
       </div>
       <section class="job-grid"></section>
       <section class="post-job" id="post-job" aria-labelledby="post-heading">
-  <h2 id="post-heading">Post a Job</h2>
+        <h2 id="post-heading">Post a Job</h2>
 
- <form id="post-form" novalidate>
-  <div class="field">
-    <label for="post-title">Title</label>
-    <input type="text" id="post-title" />
-  </div>
+        <form id="post-form" novalidate>
+          <div class="field">
+            <label for="post-title">Title</label>
+            <input type="text" id="post-title" />
+          </div>
 
-  <div class="field">
-    <label for="post-category">Category</label>
-    <select id="post-category">
-      <option value="">Choose a category</option>
-      <option value="Cleaning">Cleaning</option>
-      <option value="Babysitting">Babysitting</option>
-      <option value="Gardening">Gardening</option>
-      <option value="Dry Cleaning">Dry Cleaning</option>
-      <option value="Handy Man">Handy Man</option>
-    </select>
-  </div>
+          <div class="field">
+            <label for="post-category">Category</label>
+            <select id="post-category">
+              <option value="">Choose a category</option>
+              <option value="Cleaning">Cleaning</option>
+              <option value="Babysitting">Babysitting</option>
+              <option value="Gardening">Gardening</option>
+              <option value="Dry Cleaning">Dry Cleaning</option>
+              <option value="Handy Man">Handy Man</option>
+            </select>
+          </div>
 
-  <div class="field">
-    <label for="post-location">Location</label>
-    <input type="text" id="post-location" />
-  </div>
+          <div class="field">
+            <label for="post-location">Location</label>
+            <input type="text" id="post-location" />
+          </div>
 
-  <div class="field">
-    <label for="post-pay">Pay (₱)</label>
-    <input type="number" id="post-pay" min="100" />
-  </div>
+          <div class="field">
+            <label for="post-pay">Pay (₱)</label>
+            <input type="number" id="post-pay" min="100" />
+          </div>
 
-  <div class="field field-wide">
-    <label for="post-description">Description</label>
-    <textarea id="post-description" rows="3"></textarea>
-  </div>
+          <div class="field field-wide">
+            <label for="post-description">Description</label>
+            <textarea id="post-description" rows="3"></textarea>
+          </div>
 
-  <div class="form-actions">
-    <button type="submit">Post Job</button>
-  </div>
-  <p id="post-message" aria-live="polite"></p>
-</form>
-</section>
+          <div class="form-actions">
+            <button type="submit">Post Job</button>
+          </div>
+          <p id="post-message" aria-live="polite"></p>
+        </form>
+      </section>
 
-<section class="signup" id="signup" aria-labelledby="signup-heading">
-  <h2 id="signup-heading">Create a Job Seeker Profile</h2>
-<form id="signup-form" novalidate>
-  <div class="field">
-    <label for="signup-name">Name</label>
-    <input type="text" id="signup-name" maxlength="40" />
-  </div>
+      <section class="signup" id="signup" aria-labelledby="signup-heading">
+        <h2 id="signup-heading">Create a Job Seeker Profile</h2>
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="signup-name">Name</label>
+            <input type="text" id="signup-name" maxlength="40" />
+          </div>
 
-  <div class="field">
-    <label for="signup-skill">Skill</label>
-    <select id="signup-skill">
-      <option value="">Choose a skill</option>
-      <option value="Cleaning">Cleaning</option>
-      <option value="Babysitting">Babysitting</option>
-      <option value="Gardening">Gardening</option>
-      <option value="Dry Cleaning">Dry Cleaning</option>
-      <option value="Handy Man">Handy Man</option>
-    </select>
-  </div>
+          <div class="field">
+            <label for="signup-skill">Skill</label>
+            <select id="signup-skill">
+              <option value="">Choose a skill</option>
+              <option value="Cleaning">Cleaning</option>
+              <option value="Babysitting">Babysitting</option>
+              <option value="Gardening">Gardening</option>
+              <option value="Dry Cleaning">Dry Cleaning</option>
+              <option value="Handy Man">Handy Man</option>
+            </select>
+          </div>
 
-  <div class="field">
-    <label for="signup-icon">Icon</label>
-    <select id="signup-icon">
-      <option value="">Choose an icon</option>
-      <option value="🧹">🧹 Broom</option>
-      <option value="👶">👶 Baby</option>
-      <option value="🌱">🌱 Plant</option>
-      <option value="🧺">🧺 Basket</option>
-      <option value="🛠️">🛠️ Tools</option>
-    </select>
-  </div>
+          <div class="field">
+            <label for="signup-icon">Icon</label>
+            <select id="signup-icon">
+              <option value="">Choose an icon</option>
+              <option value="🧹">🧹 Broom</option>
+              <option value="👶">👶 Baby</option>
+              <option value="🌱">🌱 Plant</option>
+              <option value="🧺">🧺 Basket</option>
+              <option value="🛠️">🛠️ Tools</option>
+            </select>
+          </div>
 
-  <div class="form-actions">
-    <button type="submit">Create Profile</button>
-  </div>
-  <p id="signup-message" aria-live="polite"></p>
-</form>
-</section>
-<section class="seekers" aria-labelledby="seekers-heading">
-  <h2 id="seekers-heading">Job Seekers</h2>
+          <div class="form-actions">
+            <button type="submit">Create Profile</button>
+          </div>
+          <p id="signup-message" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="seekers" aria-labelledby="seekers-heading">
+        <h2 id="seekers-heading">Job Seekers</h2>
 
-  <div class="controls">
-    <label for="seeker-search">Search name</label>
-    <input type="text" id="seeker-search" placeholder="Type a name" />
+        <div class="controls">
+          <label for="seeker-search">Search name</label>
+          <input type="text" id="seeker-search" placeholder="Type a name" />
 
-    <label for="seeker-skill-filter">Skill</label>
-    <select id="seeker-skill-filter">
-      <option value="all">All</option>
-      <option value="Cleaning">Cleaning</option>
-      <option value="Babysitting">Babysitting</option>
-      <option value="Gardening">Gardening</option>
-      <option value="Dry Cleaning">Dry Cleaning</option>
-      <option value="Handy Man">Handy Man</option>
-    </select>
-  </div>
+          <label for="seeker-skill-filter">Skill</label>
+          <select id="seeker-skill-filter">
+            <option value="all">All</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Babysitting">Babysitting</option>
+            <option value="Gardening">Gardening</option>
+            <option value="Dry Cleaning">Dry Cleaning</option>
+            <option value="Handy Man">Handy Man</option>
+          </select>
+        </div>
 
-  <div class="seeker-list"></div>
-  <p id="seeker-count" aria-live="polite"></p>
-  <button type="button" id="seeker-more" hidden>Show more</button>
-  <p id="rating-message" aria-live="polite"></p>
-</section>
-<p id="rating-message" aria-live="polite"></p>
+        <div class="seeker-list"></div>
+        <p id="seeker-count" aria-live="polite"></p>
+        <button type="button" id="seeker-more" hidden>Show more</button>
+        <p id="rating-message" aria-live="polite"></p>
+      </section>
+      <p id="rating-message" aria-live="polite"></p>
     </main>
     <dialog id="job-popup" aria-labelledby="popup-title">
       <h2 id="popup-title"></h2>
@@ -161,17 +166,17 @@
       <button type="button" id="popup-close">Close</button>
       <button type="button" id="popup-takedown" hidden>Take down</button>
     </dialog>
-<footer class="site-footer">
-  <p><strong>ALIJOB</strong>: a local inclusive job board</p>
-  <nav aria-label="Footer">
-    <a href="index.html">Home</a>
-    <a href="app.html#jobs">Jobs</a>
-    <a href="app.html#post-job">Post a Job</a>
-  </nav>
-  <p class="footer-note">
-    Jobs and profiles are saved in this browser only.
-  </p>
-</footer>
+    <footer class="site-footer">
+      <p><strong>ALIJOB</strong>: a local inclusive job board</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="app.html#jobs">Jobs</a>
+        <a href="app.html#post-job">Post a Job</a>
+      </nav>
+      <p class="footer-note">
+        Jobs and profiles are saved in this browser only.
+      </p>
+    </footer>
     <script src="script.js"></script>
   </body>
 </html>
