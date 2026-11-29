@@ -4,20 +4,76 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ALIJOB - Local Inclusive Job Board</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header>
-      <h1>ALIJOB</h1>
-      <p>A local inclusive job board</p>
-    </header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <main class="landing">
-      <h2>Find flexible work near your home</h2>
-      <p>
-        Browse local jobs, or post a job if you need help at home.
-      </p>
-      <a class="cta-button" href="app.html">Browse Jobs</a>
-    </main>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1><a href="index.html">ALIJOB</a></h1>
+      <p>A local inclusive job board</p>
+    </div>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+  <li><a href="index.html" aria-current="page">Home</a></li>
+  <li><a href="index.html#how-it-works">How It Works</a></li>
+  <li><a href="app.html#jobs">Jobs</a></li>
+  <li><a href="app.html#post-job">Post a Job</a></li>
+  <li><a class="nav-cta" href="app.html#signup">Sign Up</a></li>
+</ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="landing">
+  <section class="hero">
+    <h2>Find flexible work near your home</h2>
+    <p>Browse local jobs, or post a job if you need help at home.</p>
+    <a class="cta-button" href="app.html">Browse Jobs</a>
+    <a class="cta-button cta-secondary" href="app.html#post-job">Post a Job</a>
+  </section>
+
+  <section class="how" id="how-it-works" aria-labelledby="how-heading">
+    <h2 id="how-heading">How It Works</h2>
+    <ol class="steps">
+      <li>
+        <h3>1. Post or browse</h3>
+        <p>Homeowners post a job. Job seekers browse the cards.</p>
+      </li>
+      <li>
+        <h3>2. Find a match</h3>
+        <p>Filter by category or search by keyword to find the right job.</p>
+      </li>
+      <li>
+        <h3>3. Rate and take down</h3>
+        <p>Rate workers from 1 to 5 stars, and take your post down once the job is filled.</p>
+      </li>
+    </ol>
+  </section>
+    <section class="categories" aria-labelledby="cat-heading">
+    <h2 id="cat-heading">Types of work</h2>
+    <ul class="category-list">
+      <li><a href="app.html#jobs">🧹 Cleaning</a></li>
+      <li><a href="app.html#jobs">👶 Babysitting</a></li>
+      <li><a href="app.html#jobs">🌱 Gardening</a></li>
+      <li><a href="app.html#jobs">🧺 Dry Cleaning</a></li>
+      <li><a href="app.html#jobs">🛠️ Handy Man</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <p><strong>ALIJOB</strong>: a local inclusive job board</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="app.html#jobs">Jobs</a>
+    <a href="app.html#post-job">Post a Job</a>
+  </nav>
+  <p class="footer-note">
+    Jobs and profiles are saved in this browser only.
+  </p>
+</footer>
   </body>
 </html>

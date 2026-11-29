@@ -447,3 +447,413 @@ svg {
   min-height: 1.5rem;
   font-weight: 600;
 }
+
+#seeker-count {
+  margin: 0.5rem 0;
+}
+
+#seeker-more {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.seeker-card:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.site-header {
+  text-align: left;
+  padding: 0.75rem 1rem;
+}
+
+.header-inner {
+  max-width: 60rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+}
+
+.brand h1 a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.brand p {
+  font-size: 0.875rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+.nav-list a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-list .nav-cta {
+  background: #ffffff;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.site-header a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 2rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.hero h2 {
+  margin-top: 0;
+}
+
+.hero p {
+  max-width: 36rem;
+  margin: 0.5rem auto;
+}
+
+.cta-button {
+  margin: 1rem 0.25rem 0;
+}
+
+.cta-secondary {
+  color: var(--brand);
+  background: var(--surface);
+  border: 2px solid var(--brand);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.steps li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+.steps h3,
+.steps p {
+  margin: 0 0 0.5rem;
+}
+
+.nav-list a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.job-category {
+  display: inline-block;
+  padding: 0.125rem 0.75rem;
+  font-size: 0.875rem;
+  color: #1e3a8a;
+  background: #e0e7ff;
+  border-radius: 999px;
+}
+
+.job-pay {
+  color: var(--brand);
+}
+
+.job-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: #ffffff;
+  background: #1f2937;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #ffffff;
+}
+
+.site-footer a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.footer-note {
+  font-size: 0.875rem;
+}
+
+.categories {
+  margin-top: 2rem;
+}
+
+.category-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.category-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.category-list a:hover {
+  border-color: var(--brand);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.hero {
+  background: linear-gradient(135deg, #e0e7ff, #ffffff);
+}
+
+.hero h2 {
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  border-bottom: none;
+  display: block;
+}
+
+main h2 {
+  display: inline-block;
+  font-size: 1.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 3px solid var(--brand);
+}
+
+.job-card {
+  border-top: 4px solid var(--brand);
+}
+
+.seeker-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 2rem;
+  background: #e0e7ff;
+  border-radius: 50%;
+}
+
+#post-form input:focus,
+#post-form select:focus,
+#post-form textarea:focus,
+#signup-form input:focus,
+#signup-form select:focus {
+  border-color: var(--brand);
+}
+
+.site-header,
+.site-footer {
+  border-radius: 0.75rem;
+}
+
+.cta-button:not(.cta-secondary):hover,
+#post-form button:hover,
+#signup-form button:hover {
+  background: #1e40af;
+}
+
+.cta-secondary:hover {
+  background: #e0e7ff;
+}
+
+.nav-list .nav-cta:hover {
+  background: #e0e7ff;
+}
+
+#seeker-more:hover,
+.seeker-card:hover {
+  border-color: var(--brand);
+}
+
+.cta-button:active,
+#post-form button:active,
+#signup-form button:active {
+  transform: translateY(1px);
+}
+
+.no-results {
+  padding: 1.5rem;
+  text-align: center;
+  color: #4b5563;
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: 0.5rem;
+}
+
+dialog {
+  border-top: 6px solid var(--brand);
+}
+
+.site-footer a:hover {
+  text-decoration: none;
+}
+
+.seeker-card {
+  align-items: flex-start;
+}
+
+.rate-row > span {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+}
+
+.rate-star {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  font-size: 1.4rem;
+}
+
+#post-form,
+#signup-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.75rem 1rem;
+  max-width: 44rem;
+  padding: 1rem 1.25rem;
+}
+
+#post-form .field,
+#signup-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#post-form .field label,
+#signup-form .field label {
+  margin: 0;
+}
+
+#post-form .field input,
+#post-form .field select,
+#signup-form .field input,
+#signup-form .field select {
+  min-height: 2.5rem;
+}
+
+#post-form .field-wide,
+#post-form .form-actions,
+#post-message,
+#signup-message {
+  grid-column: 1 / -1;
+}
+
+#post-form textarea {
+  height: 4.5rem;
+  min-height: 0;
+}
+
+#signup-form .form-actions {
+  align-self: end;
+}
+
+#post-form button,
+#signup-form button {
+  margin: 0;
+}
+
+#post-message,
+#signup-message {
+  margin: 0;
+  min-height: 0;
+}
+
+@media (max-width: 30rem) {
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .controls label:not(:first-child) {
+    margin-top: 0.5rem;
+  }
+
+  .controls select,
+  .controls input {
+    width: 100%;
+  }
+}
+
+.rate-star:first-of-type {
+  margin-left: -0.5rem;
+}

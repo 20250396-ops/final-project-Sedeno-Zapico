@@ -318,6 +318,13 @@ function makeStars(average) {
 
 const seekerList = document.querySelector(".seeker-list");
 const ratingMessage = document.getElementById("rating-message");
+const seekerSearch = document.getElementById("seeker-search");
+const seekerSkillFilter = document.getElementById("seeker-skill-filter");
+const seekerMore = document.getElementById("seeker-more");
+const seekerCount = document.getElementById("seeker-count");
+
+const SEEKER_PAGE_SIZE = 6;
+let seekersShown = SEEKER_PAGE_SIZE;
 
 function pluralStars(count) {
   return count + (count === 1 ? " star" : " stars");
@@ -391,11 +398,39 @@ function createSeekerCard(seeker) {
   return card;
 }
 
+function getMatchingSeekers() {
+  const keyword = seekerSearch.value.trim().toLowerCase();
+  const skill = seekerSkillFilter.value;
+
+  return seekers.filter(function (seeker) {
+    const matchesSkill = skill === "all" || seeker.skill === skill;
+    const matchesName = seeker.name.toLowerCase().includes(keyword);
+    return matchesSkill && matchesName;
+  });
+}
+
 function showSeekers() {
+  const matches = getMatchingSeekers();
   seekerList.innerHTML = "";
-  seekers.forEach(function (seeker) {
+
+  if (matches.length === 0) {
+    const message = document.createElement("p");
+    message.className = "no-results";
+    message.textContent = "No job seekers found.";
+    seekerList.append(message);
+    seekerCount.textContent = "";
+    seekerMore.hidden = true;
+    return;
+  }
+
+  matches.slice(0, seekersShown).forEach(function (seeker) {
     seekerList.append(createSeekerCard(seeker));
   });
+
+  const shown = Math.min(seekersShown, matches.length);
+  seekerCount.textContent =
+    "Showing " + shown + " of " + matches.length + " job seekers";
+  seekerMore.hidden = matches.length <= seekersShown;
 }
 
 function rateSeeker(seeker, value) {
@@ -419,6 +454,26 @@ function rateSeeker(seeker, value) {
     sameStar.focus();
   }
 }
+
+function resetSeekerView() {
+  seekersShown = SEEKER_PAGE_SIZE;
+  showSeekers();
+}
+
+seekerSearch.addEventListener("input", resetSeekerView);
+seekerSkillFilter.addEventListener("change", resetSeekerView);
+
+seekerMore.addEventListener("click", function () {
+  const before = seekersShown;
+  seekersShown += SEEKER_PAGE_SIZE;
+  showSeekers();
+
+  const firstNew = seekerList.querySelectorAll(".seeker-card")[before];
+  if (firstNew) {
+    firstNew.tabIndex = -1;
+    firstNew.focus();
+  }
+});
 
 loadSeekers();
 showSeekers();
@@ -457,7 +512,10 @@ signupForm.addEventListener("submit", function (event) {
 
   seekers.unshift(newSeeker);
   saveSeekers();
-  showSeekers();
+
+  seekerSearch.value = "";
+  seekerSkillFilter.value = "all";
+  resetSeekerView();
 
   signupForm.reset();
   signupMessage.textContent =
