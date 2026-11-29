@@ -27,7 +27,6 @@
    rule it is meant to override.
    ============================================================ */
 
-
 /* ============================================================
    SECTION 1: COLORS AND BASICS
    ============================================================ */
@@ -35,15 +34,15 @@
 /* Colors live here, once. Change a color here and it changes
    everywhere that uses var(--name). */
 :root {
-  --text: #1f2937;        /* main text: dark gray */
-  --brand: #1a56db;       /* ALIJOB blue: header, buttons, accents */
-  --brand-dark: #1e40af;  /* darker blue, used when hovering a button */
+  --text: #1f2937; /* main text: dark gray */
+  --brand: #1a56db; /* ALIJOB blue: header, buttons, accents */
+  --brand-dark: #1e40af; /* darker blue, used when hovering a button */
   --brand-light: #e0e7ff; /* soft blue: badges, highlights */
-  --border: #d1d5db;      /* light gray lines */
-  --surface: #ffffff;     /* white boxes (cards, forms) */
-  --page: #f3f4f6;        /* light gray page background */
-  --danger: #b91c1c;      /* red, used for Take down */
-  --star: #b45309;        /* dark amber for the rating stars */
+  --border: #d1d5db; /* light gray lines */
+  --surface: #ffffff; /* white boxes (cards, forms) */
+  --page: #f3f4f6; /* light gray page background */
+  --danger: #b91c1c; /* red, used for Take down */
+  --star: #b45309; /* dark amber for the rating stars */
 }
 
 /* Padding and border count INSIDE an element's width, which makes
@@ -73,7 +72,12 @@ body {
   margin: 0;
   padding: 1rem;
   max-width: 100%;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   line-height: 1.5;
   color: var(--text);
   background: var(--page);
@@ -85,7 +89,6 @@ svg {
   max-width: 100%;
   height: auto;
 }
-
 
 /* ============================================================
    SECTION 2: ACCESSIBILITY HELPERS
@@ -124,7 +127,6 @@ button:focus-visible,
   color: #4b5563;
   opacity: 1;
 }
-
 
 /* ============================================================
    SECTION 3: PAGE LAYOUT
@@ -183,7 +185,6 @@ main h2 {
     width: 100%;
   }
 }
-
 
 /* ============================================================
    SECTION 4: HEADER AND NAVIGATION
@@ -275,7 +276,6 @@ main h2 {
   outline: 3px solid #ffffff;
   outline-offset: 2px;
 }
-
 
 /* ============================================================
    SECTION 5: LANDING PAGE (index.html)
@@ -393,7 +393,6 @@ main h2 {
   border-color: var(--brand);
 }
 
-
 /* ============================================================
    SECTION 6: JOB CARDS
    ============================================================ */
@@ -456,7 +455,6 @@ main h2 {
   border-radius: 0.5rem;
 }
 
-
 /* ============================================================
    SECTION 7: JOB POPUP (the dialog)
    ============================================================ */
@@ -516,7 +514,6 @@ dialog p {
   background: var(--danger);
   border: 1px solid var(--danger);
 }
-
 
 /* ============================================================
    SECTION 8: FORMS
@@ -642,7 +639,6 @@ dialog p {
   font-weight: 600;
 }
 
-
 /* ============================================================
    SECTION 9: JOB SEEKERS
    ============================================================ */
@@ -760,7 +756,6 @@ dialog p {
   font-weight: 600;
 }
 
-
 /* ============================================================
    SECTION 10: FOOTER
    ============================================================ */
@@ -805,7 +800,6 @@ dialog p {
 .footer-note {
   font-size: 0.875rem;
 }
-
 
 /* ============================================================
    SECTION 11: MOTION SETTINGS
