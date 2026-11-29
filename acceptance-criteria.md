@@ -63,7 +63,6 @@ git add
 - AC5.4<passed>: Given I am on the home page, When I type a keyword in capital or small letters, Then the same cards are shown.
 - AC5.5<passed>: Given I am on the home page, When I type a keyword that matches no job, Then I see a "No jobs found" message, And no cards are shown.
 
-
 ### Feature: Take Down a Job
 
 US6: As a homeowner, I want to take down a job I posted once I find a worker, so that job seekers stop seeing a job that is already filled.
