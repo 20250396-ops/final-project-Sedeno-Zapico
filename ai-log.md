@@ -119,11 +119,6 @@ Minimum of 5 meaningful AI logs.
 - **What I learned:** (label for="category-filter"): the text that names a control. The for value must match the control's id. This makes screen readers announce the control correctly, and it lets people tap the label to focus the control. It is an accessibility must-have
 
 ### Entery 10: November 23, 2026
-
-## Nov 23, 2026
-
----
-
 **User story:** US1: Browse jobs in a card grid (popup)
 
 - **What I asked:** I asked the AI how to build a popup that shows the full job details when a card is clicked.
@@ -132,8 +127,7 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:** AC1.2 passed (each card opens its own details). AC1.3 passed (the Close button closes it). Esc does not close it yet, and I am still checking why.
 - **What I learned:** One reusable popup keeps the code short. I only change the data, not the HTML, and any fix (like Esc) is done once.
 
----
-
+### Entery 11: November 24, 2026
 **User story:** US4: Category filter
 
 - **What I asked:** I asked the AI how to filter the jobs by category using a dropdown.
@@ -142,8 +136,8 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:** AC4.1, AC4.2, and AC4.3 passed.
 - **What I learned:** `filter` makes a new array and does not change the original `jobs` array, so "All" can always show the full list again.
 
----
 
+### Entery 12: November 26, 2026
 **User story:** US5: Keyword search
 
 - **What I asked:** I asked the AI how to add a search bar that works together with the category filter.
@@ -152,8 +146,8 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:** AC5.1 to AC5.5 passed.
 - **What I learned:** The `change` event fires only after the user picks an option (good for the dropdown), while `input` fires on every keystroke (good for live search).
 
----
 
+### Entery 13: November 26, 2026
 **User story:** US1: Browse jobs in a card grid (popup)
 
 - **What I asked:** I asked the AI how to build a popup that shows the full job details when a card is clicked.
@@ -162,8 +156,7 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:** AC1.2 passed (each card opens its own details). AC1.3 passed (the Close button closes it). Esc does not close it yet, and I am still checking why.
 - **What I learned:** One reusable popup keeps the code short. I only change the data, not the HTML, and any fix (like Esc) is done once.
 
----
-
+### Entery 14: November 26, 2026
 **User story:** US4: Category filter
 
 - **What I asked:** I asked the AI how to filter the jobs by category using a dropdown.
@@ -171,8 +164,8 @@ Minimum of 5 meaningful AI logs.
 - **What I changed or rejected, and why:** I made the dropdown options match the categories in my jobs array exactly (Cleaning, Babysitting, Gardening) and added an "All" option to show every job again.
 - **How I tested it:** AC4.1, AC4.2, and AC4.3 passed.
 - **What I learned:** `filter` makes a new array and does not change the original `jobs` array, so "All" can always show the full list again.
----
 
+### Entery 15: November 26, 2026
 **User story:** US5: Keyword search
 
 - **What I asked:** I asked the AI how to add a search bar that works together with the category filter.
@@ -181,6 +174,7 @@ Minimum of 5 meaningful AI logs.
 - **How I tested it:** AC5.1 to AC5.5 passed.
 - **What I learned:** The `change` event fires only after the user picks an option (good for the dropdown), while `input` fires on every keystroke (good for live search).
 
+### Entery 16: November 26, 2026
 **User story:** US1: Job Posting
 
 - **What I asked:** "Proceed to the next US steps"

@@ -28,3 +28,12 @@ US1: As a homeowner, I want to fill out a form to post a new job with a title, c
 ### Five star rating 
 
 US1: As a homeowner, I want to view 1–5 star ratings and comments for job workers, to evaluate them.
+
+### Feature: Take Down a Job
+
+US6: As a homeowner, I want to take down a job I posted once I find a worker, so that job seekers stop seeing a job that is already filled.
+
+### Feature: Keyword Search
+
+US5: As a job seeker, I want to search the job listings by typing a keyword, so that I can quickly find a job that matches what I need.
+git add
