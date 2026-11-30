@@ -21,6 +21,7 @@
           <p>A local inclusive job board</p>
         </div>
         <nav aria-label="Main">
+          <!--Navigation for the main content-->
           <ul class="nav-list">
             <li><a href="index.html">Home</a></li>
             <li><a href="index.html#how-it-works">How It Works</a></li>
@@ -35,7 +36,8 @@
     <main id="main-content">
       <h2>Available Jobs</h2>
       <div class="controls">
-        <label for="category-filter">Category</label>
+        <label for="category-filter">Category</label
+        ><!--creates a dropdown menu-->
         <select id="category-filter">
           <option value="all">All</option>
           <option value="Cleaning">Cleaning</option>
@@ -53,12 +55,14 @@
         <h2 id="post-heading">Post a Job</h2>
 
         <form id="post-form" novalidate>
+          <!--creates a form container used to collect user input-->
           <div class="field">
             <label for="post-title">Title</label>
             <input type="text" id="post-title" />
           </div>
 
           <div class="field">
+            <!--Field for post a job-->
             <label for="post-category">Category</label>
             <select id="post-category">
               <option value="">Choose a category</option>
@@ -82,7 +86,8 @@
 
           <div class="field field-wide">
             <label for="post-description">Description</label>
-            <textarea id="post-description" rows="3"></textarea>
+            <textarea id="post-description" rows="3"></textarea
+            ><!-- multi-line text box where users can type longer messages or descriptions-->
           </div>
 
           <div class="form-actions">

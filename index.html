@@ -10,12 +10,12 @@
       href="data:image/svg+xml,
      <svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
        <text y=%22.9em%22 font-size=%2290%22>💼</text></svg>"
-    />
+    /><!--Scalable Vector Graphics—a tag used to draw sharp icons or shapes directly in HTML without needing an image file like -->
     <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">Skip to main content</a> This is an accessibility shortcut that stays hidden off-screen on purpose
 
     <header class="site-header">
       <div class="header-inner">
@@ -24,7 +24,7 @@
           <p>A local inclusive job board</p>
         </div>
 
-        <nav aria-label="Main">
+        <nav aria-label="Main"><!--Navigation for the main content-->
           <ul class="nav-list">
             <li><a href="index.html" aria-current="page">Home</a></li>
             <li><a href="index.html#how-it-works">How It Works</a></li>
@@ -36,7 +36,7 @@
       </div>
     </header>
 
-    <main id="main-content" class="landing"><!--Leads to the main content/html-->
+    <main id="main-content" class="landing">
       <section class="hero"><!--group together related content-->
         <h2>Find flexible work near your home</h2><!--Starts with a header-->
         <p>Browse local jobs, or post a job if you need help at home.</p><!--paragraph-->
@@ -46,7 +46,7 @@
         ><!--leads to app.html#post-job cta-button cta-secondary class names stand out -->
       </section>
 
-      <section class="how" id="how-it-works" aria-labelledby="how-heading">
+      <section class="how" id="how-it-works" aria-labelledby="how-heading"><!--class for design, id for linking, aria-labelledby for accessibility-->
         <h2 id="how-heading">How It Works</h2>
         <ol class="steps">
           <li>
@@ -69,6 +69,7 @@
         </ol>
       </section>
       <section class="categories" aria-labelledby="cat-heading">
+        <!--class for design, aria-labelledby for accessibility-->
         <h2 id="cat-heading">Types of work</h2>
         <ul class="category-list">
           <li><a href="app.html#jobs">🧹 Cleaning</a></li>
