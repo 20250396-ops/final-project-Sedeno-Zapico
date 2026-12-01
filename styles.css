@@ -2,26 +2,41 @@
    ALIJOB - styles.css
    A local inclusive job board (final project)
 
+   COLOR PLAN: THE 50 / 30 / 20 RULE, WITH CLOUDY SKY BLUE
+   50%  DOMINANT   cloudy light sky: page background, frosted cards,
+                   form boxes
+   30%  SECONDARY  sky / azure blue: header, bands, card edges, buttons
+   20%  ACCENT     deep navy: main buttons, pay, stars, underlines
+   (The colors come from the blue banking-app reference picture.
+    The navy is the same navy as its "Transactions" panel.)
+
+   HOW TO NAVIGATE THIS FILE
+   - Press Ctrl+F and search "SECTION 8" (or any number) to jump.
+   - Click the little arrows beside a line number to fold a block.
+
    TABLE OF CONTENTS
    SECTION 1   Colors and basics (variables, reset, body)
-   SECTION 2   Accessibility helpers (skip link, focus outlines)
-   SECTION 3   Page layout (main area, headings, filter row)
+   SECTION 2   Accessibility helpers (skip link, focus rings)
+   SECTION 3   Page layout (wide content area, headings, filter row)
    SECTION 4   Header and navigation
-   SECTION 5   Landing page (index.html)
-   SECTION 6   Job cards (grid, card, "No jobs found")
-   SECTION 7   Job popup (the dialog)
-   SECTION 8   Forms (Post a Job, Create a Job Seeker Profile)
-   SECTION 9   Job seekers (cards, stars, Show more)
-   SECTION 10  Footer
-   SECTION 11  Motion settings (for people who want less movement)
+   SECTION 5   Buttons and color bands
+   SECTION 6   Picture banners (landing hero, app banner)
+   SECTION 7   Landing page sections (index.html)
+   SECTION 8   Job cards
+   SECTION 9   Job popup (the dialog)
+   SECTION 10  Forms (Post a Job, Create a Job Seeker Profile)
+   SECTION 11  Job seekers (cards, stars, Show more)
+   SECTION 12  Account band (create a job seeker profile)
+   SECTION 13  Footer
+   SECTION 14  Motion settings (for people who want less movement)
 
    TWO CSS RULES THAT EXPLAIN MOST SURPRISES
    1. When two rules set the same property, the MORE SPECIFIC
       selector wins (#id beats .class, .class beats element).
    2. If they are equally specific, the rule that comes LATER wins.
-   So the order inside this file matters. Keep a rule below the
-   rule it is meant to override.
+   So the order inside this file matters.
    ============================================================ */
+
 
 /* ============================================================
    SECTION 1: COLORS AND BASICS
@@ -30,15 +45,57 @@
 /* Colors live here, once. Change a color here and it changes
    everywhere that uses var(--name). */
 :root {
-  --text: #1f2937; /* main text: dark gray */
-  --brand: #1a56db; /* ALIJOB blue: header, buttons, accents */
-  --brand-dark: #1e40af; /* darker blue, used when hovering a button */
-  --brand-light: #e0e7ff; /* soft blue: badges, highlights */
-  --border: #d1d5db; /* light gray lines */
-  --surface: #ffffff; /* white boxes (cards, forms) */
-  --page: #f3f4f6; /* light gray page background */
-  --danger: #b91c1c; /* red, used for Take down */
-  --star: #b45309; /* dark amber for the rating stars */
+  /* This is a LIGHT theme now, so built-in controls (dropdown lists,
+     scrollbars) turn light too. */
+  color-scheme: light;
+
+  /* 50% DOMINANT: cloudy sky */
+  --page: #e3effc;
+  /* page background */
+  --surface: #f7fbff;
+  /* cards, forms, popup (frosted white-blue) */
+  --field: #ffffff;
+  /* inside text boxes and dropdowns */
+  --border: #b9d3f0;
+  /* soft lines around boxes */
+  --field-border: #5d86bf;
+  /* lines around text boxes (still easy to see) */
+  --footer: #12307a;
+  /* deep navy footer */
+  --text: #0f2554;
+  /* main text: dark navy */
+  --muted: #3d5a8c;
+  /* quieter text */
+
+  /* 30% SECONDARY: sky blue */
+  --brand: #1f6fd6;
+  /* main blue (white text stays readable on it) */
+  --brand-bright: #1a5fc0;
+  /* hover color for blue buttons (a bit deeper) */
+  --brand-deep: #1858b8;
+  /* deeper blue, for gradients */
+  --brand-darker: #123f8f;
+  /* deepest blue, for gradients */
+  --brand-soft: #5aa7f0;
+  /* light blue for borders when hovering */
+  --brand-pale: #123f8f;
+  /* DARK blue text on the light badges (was light blue) */
+  --brand-tint: #d6e9fd;
+  /* pale blue behind badges and icons */
+  --band-text: #eaf4ff;
+  /* paragraph text on the blue bands */
+
+  /* 20% ACCENT: deep navy */
+  --accent: #12307a;
+  --accent-hover: #1d4399;
+  --on-accent: #ffffff;
+  /* white text that sits ON the navy */
+
+  --danger: #b91c1c;
+  /* red, used for Take down */
+
+  /* How wide the content may grow on big screens. */
+  --page-max: 112rem;
 }
 
 /* Padding and border count INSIDE an element's width, which makes
@@ -56,27 +113,27 @@
 }
 
 /* Smooth scrolling when a nav link jumps to a section.
-   (Turned off in SECTION 11 for people who ask for less motion.) */
+   (Turned off in SECTION 14 for people who ask for less motion.) */
 html {
   scroll-behavior: smooth;
   max-width: 100%;
 }
 
-/* The 1rem of padding on body is why the blue header and the dark
-   footer float with a small gap around them. It is a design choice. */
+/* The 1rem of padding on body is why the header, bands, and footer
+   float with a small gap around them. It is a design choice.
+   The "cloud" look is made from two soft glows on the background:
+   a blue one at the top right and a white one on the left. */
 body {
   margin: 0;
   padding: 1rem;
   max-width: 100%;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   color: var(--text);
-  background: var(--page);
+  background:
+    radial-gradient(50rem 26rem at 85% 0%, rgba(120, 185, 250, 0.45), transparent 70%),
+    radial-gradient(40rem 24rem at 5% 40%, rgba(255, 255, 255, 0.7), transparent 70%),
+    var(--page);
 }
 
 /* Pictures can never be wider than their box. */
@@ -85,6 +142,15 @@ svg {
   max-width: 100%;
   height: auto;
 }
+
+/* Text boxes and dropdowns follow the light theme everywhere. */
+input,
+select,
+textarea {
+  color: var(--text);
+  background: var(--field);
+}
+
 
 /* ============================================================
    SECTION 2: ACCESSIBILITY HELPERS
@@ -106,42 +172,46 @@ svg {
   top: 0.5rem;
 }
 
-/* The blue ring that shows where the keyboard focus is. */
+/* The navy ring that shows where the keyboard focus is.
+   Navy stands out clearly on the light sky background. */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 button:focus-visible,
 .job-card:focus-visible,
 .seeker-card:focus-visible,
-.cta-button:focus-visible {
-  outline: 3px solid var(--brand);
+.cta-button:focus-visible,
+.category-card:focus-visible {
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
 /* Placeholder text (like "Type a keyword") dark enough to read. */
 ::placeholder {
-  color: #4b5563;
+  color: var(--muted);
   opacity: 1;
 }
+
 
 /* ============================================================
    SECTION 3: PAGE LAYOUT
    ============================================================ */
 
-/* The centered content area. */
+/* The content area. It grows up to --page-max, so cards use the
+   width of big screens instead of leaving empty margins. */
 main {
-  max-width: 60rem;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 1rem;
 }
 
-/* Section headings get a blue underline. */
+/* Section headings get a navy underline. */
 main h2 {
   display: inline-block;
   margin-top: 2rem;
   padding-bottom: 0.25rem;
   font-size: 1.5rem;
-  border-bottom: 3px solid var(--brand);
+  border-bottom: 3px solid var(--accent);
 }
 
 /* The filter row: the Category dropdown and the Search box. */
@@ -155,11 +225,12 @@ main h2 {
 
 .controls select,
 .controls input {
-  min-height: 2.75rem; /* big enough to tap on a phone */
+  min-height: 2.75rem;
+  /* big enough to tap on a phone */
   max-width: 100%;
   padding: 0.5rem;
   font-size: 1rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: 0.5rem;
 }
 
@@ -182,6 +253,7 @@ main h2 {
   }
 }
 
+
 /* ============================================================
    SECTION 4: HEADER AND NAVIGATION
    ============================================================ */
@@ -191,7 +263,7 @@ main h2 {
   padding: 0.75rem 1rem;
   text-align: left;
   color: #ffffff;
-  background: var(--brand);
+  background: linear-gradient(90deg, var(--brand), var(--brand-deep));
   border-radius: 0.75rem;
 }
 
@@ -203,11 +275,12 @@ main h2 {
 /* Brand name and tagline on the left, links on the right. */
 .header-inner {
   display: flex;
-  flex-wrap: wrap; /* the nav drops under the brand on a phone */
+  flex-wrap: wrap;
+  /* the nav drops under the brand on a phone */
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  max-width: 60rem;
+  max-width: var(--page-max);
   margin: 0 auto;
 }
 
@@ -245,18 +318,20 @@ main h2 {
 }
 
 .nav-list a:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(5, 10, 38, 0.3);
+  /* a darker blue, so white text stays clear */
 }
 
-/* The white "Sign Up" button. */
+/* The "Sign Up" button: a white pill with navy text,
+   so it stands out on the blue header. */
 .nav-list .nav-cta {
-  color: var(--brand);
+  color: var(--accent);
   font-weight: 700;
   background: #ffffff;
 }
 
 .nav-list .nav-cta:hover {
-  background: var(--brand-light);
+  background: var(--page);
 }
 
 /* The link for the page you are on: bold and underlined,
@@ -267,90 +342,303 @@ main h2 {
   text-underline-offset: 0.3em;
 }
 
-/* A white ring, because a blue ring would not show on blue. */
+/* A white ring, because a navy ring would be hard to see on blue. */
 .site-header a:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 2px;
 }
 
+
 /* ============================================================
-   SECTION 5: LANDING PAGE (index.html)
+   SECTION 5: BUTTONS AND COLOR BANDS
    ============================================================ */
 
-.landing {
-  padding: 2rem 1rem;
-  text-align: center;
+/* The main button style: navy with white text. Used on links that
+   look like buttons ("Browse Jobs", "Post a Job", "Create a Profile"). */
+.cta-button {
+  display: inline-block;
+  margin: 1rem 0.25rem 0;
+  padding: 0.8rem 1.6rem;
+  font-weight: 700;
+  color: var(--on-accent);
+  text-decoration: none;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
 }
 
-/* The big welcome box. */
+.cta-button:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.cta-button:active {
+  transform: translateY(1px);
+  /* tiny "press" movement */
+}
+
+/* Variations. Keep them BELOW .cta-button so their colors win. */
+
+/* See-through with a white outline, for use on the blue bands. */
+.cta-secondary {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.cta-secondary:hover {
+  background: rgba(5, 10, 38, 0.4);
+  /* darker, so white text stays clear */
+  border-color: #ffffff;
+}
+
+/* On the LIGHT hero and banner, the outline button must be navy,
+   because white text would disappear on the pale background.
+   These are more specific than .cta-secondary, so they win. */
+.hero .cta-secondary,
+.banner .cta-secondary {
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.6);
+  border-color: var(--accent);
+}
+
+.hero .cta-secondary:hover,
+.banner .cta-secondary:hover {
+  background: #ffffff;
+  border-color: var(--accent);
+}
+
+/* Brand blue with white text. */
+.cta-blue {
+  color: #ffffff;
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.cta-blue:hover {
+  background: var(--brand-bright);
+  border-color: var(--brand-bright);
+}
+
+/* A full-width blue band. It marks a separate topic, such as
+   creating an account. A light sky glow sits in the bottom right. */
+.band {
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  color: #ffffff;
+  background:
+    radial-gradient(28rem 16rem at 100% 100%, rgba(170, 215, 255, 0.45), transparent 70%),
+    linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 55%, var(--brand-darker) 100%);
+  border-radius: 0.75rem;
+}
+
+.band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.band h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.band p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--band-text);
+}
+
+
+/* ============================================================
+   SECTION 6: PICTURE BANNERS
+   Both use hero.svg. A light "cloud" gradient is laid over the
+   picture, so the dark text stays easy to read.
+   (Tip: hero.svg looks best if it is a sky or cloud picture.)
+   ============================================================ */
+
+/* The big welcome picture on the landing page (index.html). */
 .hero {
-  margin-bottom: 2rem;
-  padding: 2rem 1rem;
-  background: linear-gradient(135deg, var(--brand-light), #ffffff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: clamp(22rem, 60vh, 36rem);
+  padding: clamp(1.5rem, 6vw, 5rem);
+  text-align: left;
+  background:
+    linear-gradient(90deg, rgba(234, 244, 255, 0.95) 0%, rgba(234, 244, 255, 0.75) 45%, rgba(234, 244, 255, 0.05) 100%),
+    url("hero.svg") center / cover no-repeat;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
 }
 
+.eyebrow {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .hero h2 {
   display: block;
-  margin-top: 0;
-  font-size: clamp(1.5rem, 5vw, 2.25rem); /* grows with the screen */
-  border-bottom: none; /* no underline in the hero */
+  max-width: 16ch;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.08;
+  border-bottom: none;
+  /* no underline in the hero */
 }
 
-.hero p {
-  max-width: 36rem;
-  margin: 0.5rem auto;
+.hero .lead {
+  max-width: 38rem;
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
 }
 
-/* Blue button-style links: "Browse Jobs" and "Post a Job". */
-.cta-button {
-  display: inline-block;
-  margin: 1rem 0.25rem 0;
-  padding: 0.75rem 1.5rem;
-  color: #ffffff;
+/* The shorter picture strip at the top of the app page (app.html). */
+.banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 12rem;
+  margin-top: 1rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background:
+    linear-gradient(90deg, rgba(234, 244, 255, 0.95) 0%, rgba(234, 244, 255, 0.7) 50%, rgba(234, 244, 255, 0.1) 100%),
+    url("hero.svg") center 72% / cover no-repeat;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.banner h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.banner p {
+  max-width: 40rem;
+  margin: 0;
+}
+
+/* On narrow screens the text covers the whole picture, so the light
+   layer becomes even all over. */
+@media (max-width: 40rem) {
+
+  .hero,
+  .banner {
+    background:
+      linear-gradient(rgba(234, 244, 255, 0.88), rgba(234, 244, 255, 0.88)),
+      url("hero.svg") center / cover no-repeat;
+  }
+}
+
+
+/* ============================================================
+   SECTION 7: LANDING PAGE SECTIONS (index.html)
+   ============================================================ */
+
+.landing {
+  padding: 1rem 1rem 2rem;
+  text-align: center;
+}
+
+/* Space between the landing sections. */
+.landing>section+section {
+  margin-top: 3.5rem;
+}
+
+/* "Choose a type of work": five big clickable cards that share the
+   full width, whatever the screen size. */
+.category-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.5rem 1rem;
+  color: var(--text);
   text-decoration: none;
-  background: var(--brand);
-  border-radius: 0.5rem;
+  background: linear-gradient(180deg, var(--brand-tint), var(--surface));
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 0.75rem;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
-/* The white version with a blue outline. Keep it BELOW .cta-button
-   so its colors win. */
-.cta-secondary {
-  color: var(--brand);
-  background: var(--surface);
-  border: 2px solid var(--brand);
+.category-card:hover {
+  border-color: var(--brand-soft);
+  transform: translateY(-3px);
 }
 
-/* Darker blue on hover. :not(...) leaves out the white button. */
-.cta-button:not(.cta-secondary):hover {
-  background: var(--brand-dark);
+.category-card .icon {
+  font-size: 2.75rem;
+  line-height: 1.1;
 }
 
-.cta-secondary:hover {
-  background: var(--brand-light);
+.category-card .name {
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
-.cta-button:active {
-  transform: translateY(1px); /* tiny "press" movement */
+.category-card .sub {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
-/* "How It Works": three step cards in a flexible grid. */
+.category-card .go {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* "How It Works": three step cards that fill the row. */
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
-  gap: 1rem;
-  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
   text-align: left;
 }
 
 .steps li {
-  padding: 1rem;
+  padding: 1.5rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 50%;
 }
 
 .steps h3,
@@ -358,63 +646,87 @@ main h2 {
   margin: 0 0 0.5rem;
 }
 
-/* "Types of work": a row of pill-shaped links. */
-.categories {
-  margin-top: 2rem;
+.steps p {
+  color: var(--muted);
 }
 
-.category-list {
+/* "Who is ALIJOB for?": one card for homeowners, one for job seekers. */
+.audience {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.audience-card {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.category-list a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  color: var(--text);
-  text-decoration: none;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 999px; /* fully rounded ends */
+  border-radius: 0.75rem;
 }
 
-.category-list a:hover {
-  border-color: var(--brand);
+.audience-owner {
+  border-top: 5px solid var(--accent);
 }
+
+.audience-seeker {
+  border-top: 5px solid var(--brand-soft);
+}
+
+.audience-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.audience-card p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.audience-card ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.audience-card .cta-button {
+  margin-top: auto;
+  /* pushes the button to the bottom of the card */
+}
+
 
 /* ============================================================
-   SECTION 6: JOB CARDS
+   SECTION 8: JOB CARDS
    ============================================================ */
 
-/* As many columns as fit. min(16rem, 100%) stops a column from being
+/* As many columns as fit. min(17rem, 100%) stops a column from being
    wider than a small phone screen. */
 .job-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
   gap: 1rem;
 }
 
 .job-card {
   padding: 1rem;
-  overflow-wrap: anywhere; /* long words wrap instead of stretching the page */
+  overflow-wrap: anywhere;
+  /* long words wrap instead of stretching the page */
   cursor: pointer;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--brand); /* the blue edge on top */
+  border-top: 4px solid var(--brand);
+  /* the blue edge on top */
   border-radius: 0.5rem;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .job-card:hover {
-  border-color: var(--brand);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border-color: var(--brand-soft);
+  box-shadow: 0 6px 20px rgba(31, 111, 214, 0.25);
+  /* a soft sky-blue glow */
 }
 
 .job-card p {
@@ -426,7 +738,7 @@ main h2 {
 }
 
 .job-pay {
-  color: var(--brand);
+  color: var(--accent);
   font-weight: 700;
 }
 
@@ -435,31 +747,35 @@ main h2 {
   display: inline-block;
   padding: 0.125rem 0.75rem;
   font-size: 0.875rem;
-  color: #1e3a8a;
-  background: var(--brand-light);
+  color: var(--brand-pale);
+  background: var(--brand-tint);
   border-radius: 999px;
 }
 
 /* "No jobs found." and "No job seekers found." (used in both lists). */
 .no-results {
-  grid-column: 1 / -1; /* spans the full width of the grid */
+  grid-column: 1 / -1;
+  /* spans the full width of the grid */
   padding: 1.5rem;
   text-align: center;
-  color: #4b5563;
+  color: var(--muted);
   background: var(--surface);
   border: 2px dashed var(--border);
   border-radius: 0.5rem;
 }
 
+
 /* ============================================================
-   SECTION 7: JOB POPUP (the dialog)
+   SECTION 9: JOB POPUP (the dialog)
    ============================================================ */
 
 dialog {
-  width: min(32rem, 92vw); /* never wider than the screen */
+  width: min(32rem, 92vw);
+  /* never wider than the screen */
   max-height: 90vh;
   padding: 1.5rem;
-  overflow-y: auto; /* a long description scrolls inside the popup */
+  overflow-y: auto;
+  /* a long description scrolls inside the popup */
   overflow-wrap: anywhere;
   color: var(--text);
   background: var(--surface);
@@ -468,9 +784,10 @@ dialog {
   border-radius: 0.75rem;
 }
 
-/* The dark layer behind the popup. */
+/* The dim layer behind the popup (a dark navy, so the light
+   page fades back and the popup stands out). */
 dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(15, 37, 84, 0.55);
 }
 
 dialog h2 {
@@ -483,6 +800,7 @@ dialog p {
 
 #popup-pay {
   font-weight: 700;
+  color: var(--accent);
 }
 
 /* Both popup buttons share this size and shape... */
@@ -500,8 +818,8 @@ dialog p {
 /* ...but Close is plain... */
 #popup-close {
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: transparent;
+  border: 1px solid var(--field-border);
 }
 
 /* ...and Take down is red, so it looks different from the safe button. */
@@ -511,24 +829,40 @@ dialog p {
   border: 1px solid var(--danger);
 }
 
+
 /* ============================================================
-   SECTION 8: FORMS
+   SECTION 10: FORMS
    Post a Job (#post-form) and Create a Job Seeker Profile
    (#signup-form) share the same look, so their rules are shared.
    ============================================================ */
 
-/* The form box is a grid: two columns on a laptop, one on a phone.
-   Each label and field sits inside a .field box (see app.html). */
+/* Each form is a grid: 1 column on a phone, 2 on a tablet, and the
+   Post a Job form uses 4 on a wide screen. Each label and field sits
+   inside a .field box (see the HTML). */
 #post-form,
 #signup-form {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  grid-template-columns: 1fr;
   gap: 0.75rem 1rem;
-  max-width: 44rem;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
+}
+
+@media (min-width: 36rem) {
+
+  #post-form,
+  #signup-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Keep this AFTER the 36rem rule, so it wins on wide screens. */
+@media (min-width: 70rem) {
+  #post-form {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* One label plus its field, stacked. */
@@ -564,7 +898,7 @@ dialog p {
   padding: 0.5rem;
   font-family: inherit;
   font-size: 1rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: 0.5rem;
 }
 
@@ -572,7 +906,8 @@ dialog p {
 #post-form .field select,
 #signup-form .field input,
 #signup-form .field select {
-  min-height: 2.5rem; /* slightly shorter, so the forms stay compact */
+  min-height: 2.5rem;
+  /* slightly shorter, so the forms stay compact */
 }
 
 /* The Description box is short and can only be resized up and down.
@@ -593,13 +928,14 @@ dialog p {
   align-self: end;
 }
 
-/* The blue submit buttons. */
+/* The submit buttons. Post Job is blue (secondary color)... */
 #post-form button,
 #signup-form button {
   min-height: 2.75rem;
   margin: 0;
   padding: 0.5rem 1.5rem;
   font-size: 1rem;
+  font-weight: 700;
   color: #ffffff;
   background: var(--brand);
   border: none;
@@ -607,9 +943,19 @@ dialog p {
   cursor: pointer;
 }
 
-#post-form button:hover,
+#post-form button:hover {
+  background: var(--brand-bright);
+}
+
+/* ...and Create Profile is navy, because it is the main action
+   of the account band. */
+#signup-form button {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
 #signup-form button:hover {
-  background: var(--brand-dark);
+  background: var(--accent-hover);
 }
 
 #post-form button:active,
@@ -617,13 +963,13 @@ dialog p {
   transform: translateY(1px);
 }
 
-/* The blue border while you are typing in a field. */
+/* The lighter border while you are typing in a field. */
 #post-form input:focus,
 #post-form select:focus,
 #post-form textarea:focus,
 #signup-form input:focus,
 #signup-form select:focus {
-  border-color: var(--brand);
+  border-color: var(--brand-soft);
 }
 
 /* The error or success message under each form. */
@@ -635,13 +981,16 @@ dialog p {
   font-weight: 600;
 }
 
+
 /* ============================================================
-   SECTION 9: JOB SEEKERS
+   SECTION 11: JOB SEEKERS
    ============================================================ */
 
+/* auto-fit with 1fr: the profile cards share the full width,
+   so there is no empty space on the right. */
 .seeker-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -653,30 +1002,32 @@ dialog p {
   padding: 1rem;
   overflow-wrap: anywhere;
   background: var(--surface);
-  border: 1px solid #cccccc; /* a slightly different gray than the job cards */
+  border: 1px solid var(--border);
   border-radius: 0.5rem;
   transition: border-color 0.2s;
 }
 
 .seeker-card:hover {
-  border-color: var(--brand);
+  border-color: var(--brand-soft);
 }
 
 /* The round badge behind the emoji. */
 .seeker-icon {
   display: flex;
-  flex-shrink: 0; /* the badge never gets squeezed */
+  flex-shrink: 0;
+  /* the badge never gets squeezed */
   align-items: center;
   justify-content: center;
   width: 3.5rem;
   height: 3.5rem;
   font-size: 2rem;
-  background: var(--brand-light);
+  background: var(--brand-tint);
   border-radius: 50%;
 }
 
 .seeker-info {
-  min-width: 0; /* lets a long name wrap instead of pushing the card wider */
+  min-width: 0;
+  /* lets a long name wrap instead of pushing the card wider */
 }
 
 .seeker-name {
@@ -688,8 +1039,10 @@ dialog p {
   margin: 0.25rem 0 0;
 }
 
+/* The filled stars are navy now. If you would like them to be
+   sky blue instead, change var(--accent) to var(--brand). */
 .stars {
-  color: var(--star);
+  color: var(--accent);
 }
 
 /* The "Rate:" row: the label on its own line, then five stars. */
@@ -700,7 +1053,7 @@ dialog p {
   margin: 0.5rem 0 0;
 }
 
-.rate-row > span {
+.rate-row>span {
   flex-basis: 100%;
   font-size: 0.875rem;
 }
@@ -711,14 +1064,14 @@ dialog p {
   min-height: 2.25rem;
   padding: 0;
   font-size: 1.4rem;
-  color: #6b7280;
+  color: var(--muted);
   cursor: pointer;
   background: none;
   border: none;
 }
 
 .rate-star:hover {
-  color: var(--star);
+  color: var(--accent);
 }
 
 /* Pulls the first star left so it lines up with the "Rate:" label. */
@@ -730,6 +1083,7 @@ dialog p {
    message that announces a new rating. */
 #seeker-count {
   margin: 0.5rem 0;
+  color: var(--muted);
 }
 
 #seeker-more {
@@ -738,13 +1092,13 @@ dialog p {
   font-size: 1rem;
   color: var(--text);
   cursor: pointer;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: transparent;
+  border: 1px solid var(--field-border);
   border-radius: 0.5rem;
 }
 
 #seeker-more:hover {
-  border-color: var(--brand);
+  border-color: var(--brand-soft);
 }
 
 #rating-message {
@@ -752,16 +1106,62 @@ dialog p {
   font-weight: 600;
 }
 
+
 /* ============================================================
-   SECTION 10: FOOTER
+   SECTION 12: ACCOUNT BAND
+   The blue band at the bottom of app.html. A different color from
+   the rest of the page shows that creating an account is a
+   separate topic.
+   ============================================================ */
+
+/* Text on the left, form card on the right. On a phone it stacks. */
+.signup-band .band-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .signup-band .band-inner {
+    grid-template-columns: 1fr 1.25fr;
+  }
+}
+
+/* The checklist of reasons to sign up. The checkmarks are WHITE,
+   because navy would be hard to see on the blue band. */
+.band-list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.band-list li {
+  position: relative;
+  margin: 0.5rem 0;
+  padding-left: 1.75rem;
+}
+
+.band-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+
+/* ============================================================
+   SECTION 13: FOOTER
    ============================================================ */
 
 .site-footer {
-  margin-top: 2rem;
+  margin-top: 3rem;
   padding: 1.5rem 1rem;
   text-align: center;
   color: #ffffff;
-  background: #1f2937;
+  background: var(--footer);
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
 }
 
@@ -797,11 +1197,12 @@ dialog p {
   font-size: 0.875rem;
 }
 
+
 /* ============================================================
-   SECTION 11: MOTION SETTINGS
+   SECTION 14: MOTION SETTINGS
    People can ask their device for less movement. This is at the
    END on purpose, so it overrides the smooth scroll (SECTION 1)
-   and the card transitions (SECTIONS 6 and 9).
+   and the hover movements (SECTIONS 5, 7, 8, and 11).
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -810,7 +1211,12 @@ dialog p {
   }
 
   .job-card,
-  .seeker-card {
+  .seeker-card,
+  .category-card {
     transition: none;
+  }
+
+  .category-card:hover {
+    transform: none;
   }
 }

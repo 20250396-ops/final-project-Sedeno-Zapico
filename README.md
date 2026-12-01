@@ -44,7 +44,7 @@ Example: Customers view today's menu; the owner adds and tracks orders. -->
 <!-- Name – role. Example: Juan Dela Cruz – Developer -->
 
 - **Jearl Miles N. Sedeno** - Front end Developer
-- **Kienna Andrea G. Zapico** - Code Developer
+- **Kienna Andrea G. Zapico** - Co Developer
 
 ## Live Link
 

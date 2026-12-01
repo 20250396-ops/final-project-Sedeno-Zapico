@@ -3,28 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>ALIJOB - Local Inclusive Job Board</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,
-     <svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
-       <text y=%22.9em%22 font-size=%2290%22>💼</text></svg>"
-    /><!--Scalable Vector Graphics—a tag used to draw sharp icons or shapes directly in HTML without needing an image file like -->
     <link rel="stylesheet" href="styles.css" />
   </head>
-
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a> This is an accessibility shortcut that stays hidden off-screen on purpose
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <!-- ===== HEADER: brand and navigation ===== -->
     <header class="site-header">
       <div class="header-inner">
         <div class="brand">
           <h1><a href="index.html">ALIJOB</a></h1>
           <p>A local inclusive job board</p>
         </div>
-
-        <nav aria-label="Main"><!--Navigation for the main content-->
+        <nav aria-label="Main">
           <ul class="nav-list">
             <li><a href="index.html" aria-current="page">Home</a></li>
             <li><a href="index.html#how-it-works">How It Works</a></li>
@@ -37,30 +29,98 @@
     </header>
 
     <main id="main-content" class="landing">
-      <section class="hero"><!--group together related content-->
-        <h2>Find flexible work near your home</h2><!--Starts with a header-->
-        <p>Browse local jobs, or post a job if you need help at home.</p><!--paragraph-->
-        <a class="cta-button" href="app.html">Browse Jobs</a><!--leads to app.html cta-button class name stands out -->
-        <a class="cta-button cta-secondary" href="app.html#post-job" 
-          >Post a Job</a
-        ><!--leads to app.html#post-job cta-button cta-secondary class names stand out -->
+      <!-- ===== HERO: the big picture at the top ===== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">Cagayan de Oro and Manolo Fortich</p>
+        <h2 id="hero-title">Find flexible work near your home</h2>
+        <p class="lead">
+          Browse local jobs, or post a job if you need help at home. Rate
+          workers so reliable help is easy to find.
+        </p>
+        <div>
+          <a class="cta-button" href="app.html#jobs">Browse Jobs</a>
+          <a class="cta-button cta-secondary" href="app.html#post-job"
+            >Post a Job</a
+          >
+        </div>
       </section>
 
-      <section class="how" id="how-it-works" aria-labelledby="how-heading"><!--class for design, id for linking, aria-labelledby for accessibility-->
+      <!-- ===== TYPES OF WORK: five clickable cards ===== -->
+      <section class="categories" aria-labelledby="cat-heading">
+        <h2 id="cat-heading">Choose a type of work</h2>
+        <ul class="category-cards">
+          <li>
+            <a class="category-card" href="app.html#jobs">
+              <span class="icon" aria-hidden="true">🧹</span>
+              <span class="name">Cleaning</span>
+              <span class="sub">Houses and rooms</span>
+              <span class="go"
+                >Browse jobs <span aria-hidden="true">→</span></span
+              >
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="app.html#jobs">
+              <span class="icon" aria-hidden="true">👶</span>
+              <span class="name">Babysitting</span>
+              <span class="sub">Care for little ones</span>
+              <span class="go"
+                >Browse jobs <span aria-hidden="true">→</span></span
+              >
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="app.html#jobs">
+              <span class="icon" aria-hidden="true">🌱</span>
+              <span class="name">Gardening</span>
+              <span class="sub">Yards and plants</span>
+              <span class="go"
+                >Browse jobs <span aria-hidden="true">→</span></span
+              >
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="app.html#jobs">
+              <span class="icon" aria-hidden="true">🧺</span>
+              <span class="name">Dry Cleaning</span>
+              <span class="sub">Clothes and linens</span>
+              <span class="go"
+                >Browse jobs <span aria-hidden="true">→</span></span
+              >
+            </a>
+          </li>
+          <li>
+            <a class="category-card" href="app.html#jobs">
+              <span class="icon" aria-hidden="true">🛠️</span>
+              <span class="name">Handy Man</span>
+              <span class="sub">Repairs and fixes</span>
+              <span class="go"
+                >Browse jobs <span aria-hidden="true">→</span></span
+              >
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== HOW IT WORKS: three steps ===== -->
+      <section class="how" id="how-it-works" aria-labelledby="how-heading">
         <h2 id="how-heading">How It Works</h2>
         <ol class="steps">
           <li>
-            <h3>1. Post or browse</h3>
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Post or browse</h3>
             <p>Homeowners post a job. Job seekers browse the cards.</p>
           </li>
           <li>
-            <h3>2. Find a match</h3>
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Find a match</h3>
             <p>
               Filter by category or search by keyword to find the right job.
             </p>
           </li>
           <li>
-            <h3>3. Rate and take down</h3>
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Rate and take down</h3>
             <p>
               Rate workers from 1 to 5 stars, and take your post down once the
               job is filled.
@@ -68,18 +128,54 @@
           </li>
         </ol>
       </section>
-      <section class="categories" aria-labelledby="cat-heading">
-        <!--class for design, aria-labelledby for accessibility-->
-        <h2 id="cat-heading">Types of work</h2>
-        <ul class="category-list">
-          <li><a href="app.html#jobs">🧹 Cleaning</a></li>
-          <li><a href="app.html#jobs">👶 Babysitting</a></li>
-          <li><a href="app.html#jobs">🌱 Gardening</a></li>
-          <li><a href="app.html#jobs">🧺 Dry Cleaning</a></li>
-          <li><a href="app.html#jobs">🛠️ Handy Man</a></li>
-        </ul>
+
+      <!-- ===== WHO IT IS FOR: two cards ===== -->
+      <section class="who" aria-labelledby="who-heading">
+        <h2 id="who-heading">Who is ALIJOB for?</h2>
+        <div class="audience">
+          <article class="audience-card audience-owner">
+            <h3>I need help at home</h3>
+            <p>Post a job in a few seconds and let local workers find it.</p>
+            <ul>
+              <li>Fill in a short form</li>
+              <li>Take your post down once the job is filled</li>
+              <li>Rate the workers you hire</li>
+            </ul>
+            <a class="cta-button" href="app.html#post-job">Post a Job</a>
+          </article>
+
+          <article class="audience-card audience-seeker">
+            <h3>I am looking for work</h3>
+            <p>
+              Browse jobs near you, and create a profile so homeowners can find
+              you.
+            </p>
+            <ul>
+              <li>Filter jobs by category or keyword</li>
+              <li>Open a card to see the full details</li>
+              <li>Collect 1 to 5 star ratings</li>
+            </ul>
+            <a class="cta-button cta-blue" href="app.html#jobs">Browse Jobs</a>
+          </article>
+        </div>
       </section>
     </main>
+
+    <!-- ===== BOTTOM BAND: a separate color for creating a profile ===== -->
+    <section class="band cta-band" aria-labelledby="cta-heading">
+      <div class="band-inner">
+        <div>
+          <h2 id="cta-heading">Looking for work? Create your profile.</h2>
+          <p>
+            Add your name, skill, and icon, and homeowners can find and rate
+            you. It takes less than a minute.
+          </p>
+        </div>
+        <a class="cta-button" href="app.html#signup">Create a Profile</a>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
     <footer class="site-footer">
       <p><strong>ALIJOB</strong>: a local inclusive job board</p>
       <nav aria-label="Footer">
