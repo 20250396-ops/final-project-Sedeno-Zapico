@@ -4,16 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ALIJOB - Local Inclusive Job Board</title>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="bg" aria-hidden="true">
+      <img class="bg-photo" src="images/bubble.jpg" alt="" />
+      <img class="bg-logo" src="images/logo.jpg" alt="" />
+    </div>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- ===== HEADER: brand and navigation ===== -->
     <header class="site-header">
       <div class="header-inner">
         <div class="brand">
-          <h1><a href="index.html">ALIJOB</a></h1>
+          <h1>
+            <a href="index.html"
+              ><img class="logo" src="images/logo.jpg" alt="" />ALIJOB</a
+            >
+          </h1>
           <p>A local inclusive job board</p>
         </div>
         <nav aria-label="Main">
@@ -31,6 +40,7 @@
     <main id="main-content" class="landing">
       <!-- ===== HERO: the big picture at the top ===== -->
       <section class="hero" aria-labelledby="hero-title">
+        <img class="hero-logo" src="images/logo.jpg" alt="" />
         <p class="eyebrow">Cagayan de Oro and Manolo Fortich</p>
         <h2 id="hero-title">Find flexible work near your home</h2>
         <p class="lead">
@@ -177,7 +187,11 @@
 
     <!-- ===== FOOTER ===== -->
     <footer class="site-footer">
-      <p><strong>ALIJOB</strong>: a local inclusive job board</p>
+      <p>
+        <img class="footer-logo" src="images/logo.jpg" alt="" /><strong
+          >ALIJOB</strong
+        >: a local inclusive job board
+      </p>
       <nav aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="app.html#jobs">Jobs</a>
