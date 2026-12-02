@@ -47,5 +47,5 @@ Example: Customers view today's menu; the owner adds and tracks orders. -->
 - **Kienna Andrea G. Zapico** - Co Developer
 
 ## Live Link
-
+https://sed-zap-alijob.vercel.app/index.html#jobs
 <!-- Add your GitHub Pages link once deployed. -->
